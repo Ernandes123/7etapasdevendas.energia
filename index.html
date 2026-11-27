@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7 etapas – Energia solar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1B3A; --navy2:#12274F; --navy3:#1A3566; --line:#2A4677;
+  --gold:#D4A84B; --gold2:#E9C77A; --ink:#F5F1E6; --muted:#A9B6CC;
+  --wa-bg:#0E1F3D; --wa-me:#1F5C4A; --wa-them:#22365E; --red:#E57373; --green:#6FCF97;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050D1F;overflow:hidden}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;touch-action:pan-y}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;flex:none;transform-origin:center center;background:var(--navy);overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:56px 72px 64px;opacity:0;visibility:hidden;transition:opacity .45s ease, transform .45s ease;transform:translateX(30px)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-30px)}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 100% 0%, rgba(212,168,75,.10), transparent 60%),radial-gradient(700px 500px at 0% 100%, rgba(26,53,102,.7), transparent 60%);pointer-events:none}
+.slide>*{position:relative}
+.brand{position:absolute;left:72px;bottom:26px;font-size:12px;letter-spacing:.18em;color:var(--muted);font-weight:600;text-transform:uppercase}
+.brand b{color:var(--gold)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h1{font-size:64px;line-height:1.05;font-weight:900;letter-spacing:-.02em}
+h2{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:800}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+p.lead{font-size:20px;line-height:1.45;color:var(--ink);max-width:620px}
+
+/* capa */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:84px;max-width:780px}
+.cover .sub{font-size:24px;font-weight:600;margin-top:22px;color:var(--ink)}
+.cover .sub span{color:var(--gold)}
+.cover .by{margin-top:44px;display:flex;align-items:center;gap:14px;font-size:15px;color:var(--muted);font-weight:600}
+.cover .by .dot{width:44px;height:3px;background:var(--gold)}
+.sun{position:absolute;right:90px;top:50%;transform:translateY(-50%);width:360px;height:360px}
+
+/* por que importa */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.card{background:linear-gradient(180deg,var(--navy2),rgba(18,39,79,.6));border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .ico{width:48px;height:48px;border-radius:12px;background:rgba(212,168,75,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{font-size:16px;line-height:1.5;color:var(--muted)}
+.banner{margin-top:30px;padding:20px 26px;border-left:4px solid var(--gold);background:rgba(212,168,75,.08);border-radius:0 14px 14px 0;font-size:19px;font-weight:600}
+
+/* jornada */
+.journey{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:56px;position:relative}
+.journey::before{content:"";position:absolute;left:6%;right:6%;top:38px;height:3px;background:linear-gradient(90deg,var(--gold),var(--line))}
+.step{text-align:center;cursor:pointer;padding:0 4px;position:relative;z-index:1}
+.step .num{width:78px;height:78px;margin:0 auto 18px;border-radius:50%;background:var(--navy);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:var(--gold);transition:transform .2s, background .2s}
+.step:hover .num{transform:scale(1.08);background:var(--gold);color:var(--navy)}
+.step h3{font-size:16px;line-height:1.25;margin-bottom:8px}
+.step p{font-size:13px;line-height:1.4;color:var(--muted)}
+.journey-note{margin-top:46px;font-size:16px;color:var(--muted);text-align:center}
+.journey-note b{color:var(--gold)}
+
+/* etapa A */
+.etapaA{display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:center;height:100%}
+.etapaA .big{font-size:120px;font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--gold);margin-bottom:8px}
+.etapaA h2{font-size:46px;margin-bottom:22px}
+.obj{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:20px 24px;max-width:600px}
+.obj .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px}
+.obj p{font-size:20px;line-height:1.45;font-weight:600}
+.tip{margin-top:20px;font-size:16px;line-height:1.5;color:var(--muted);max-width:600px}
+.tip b{color:var(--ink)}
+.phone{width:340px;height:600px;border-radius:40px;background:#08132A;border:2px solid #2A4677;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.screen{width:100%;height:100%;border-radius:30px;overflow:hidden;background:var(--wa-bg);display:flex;flex-direction:column}
+.wa-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#13294F;border-bottom:1px solid #20406F}
+.wa-head .av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.wa-head .nm{font-size:14px;font-weight:700;line-height:1.2}
+.wa-head .st{font-size:11px;color:var(--green);font-weight:600}
+.wa-body{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.4;opacity:0;transform:translateY(10px) scale(.97)}
+.msg.v{align-self:flex-end;background:var(--wa-me);border-bottom-right-radius:4px}
+.msg.c{align-self:flex-start;background:var(--wa-them);border-bottom-left-radius:4px}
+.msg.d{align-self:center;background:rgba(255,255,255,.08);font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:8px}
+.msg.img{padding:8px}
+.msg.img .ph{width:150px;height:76px;border-radius:8px;background:repeating-linear-gradient(135deg,#2E4775 0 8px,#27406B 8px 16px);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink)}
+.slide.active .msg{animation:pop .45s cubic-bezier(.2,.8,.3,1.2) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+
+/* etapa B */
+.headB{display:flex;align-items:baseline;gap:18px;margin-bottom:30px}
+.headB .n{font-size:44px;font-weight:900;color:var(--gold)}
+.headB h2{font-size:34px}
+.gridB{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:22px}
+.box{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.box .lbl{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:10px;color:var(--gold)}
+.box.err .lbl{color:var(--red)}
+.box.go .lbl{color:var(--green)}
+.box ol,.box ul{padding-left:20px}
+.box li{font-size:17.5px;line-height:1.45;margin-bottom:7px}
+.box.err li::marker{color:var(--red)}
+.box ol li::marker{color:var(--gold);font-weight:800}
+.box .quote{font-size:18px;line-height:1.5;font-style:italic}
+.box .quote::before{content:"“";color:var(--gold);font-size:28px;font-weight:900;line-height:0;vertical-align:-10px;margin-right:4px;font-style:normal}
+.box.go p{font-size:18px;line-height:1.5;font-weight:600}
+
+/* fórmula */
+.formula{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.fstep{position:relative;background:var(--navy2);border:1px solid var(--line);border-radius:18px;padding:26px 22px;min-height:270px}
+.fstep .fn{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-bottom:16px}
+.fstep h3{font-size:24px;margin-bottom:10px}
+.fstep p{font-size:15px;line-height:1.5;color:var(--muted);margin-bottom:12px}
+.fstep .ex{font-size:15px;line-height:1.45;font-style:italic;color:var(--ink);border-top:1px solid var(--line);padding-top:12px}
+.fstep:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:34px;color:var(--gold);font-weight:900;font-size:22px;z-index:2}
+
+/* cartões */
+.flipgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.flip{height:244px;perspective:1000px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.front{background:linear-gradient(160deg,var(--navy3),var(--navy2));justify-content:center}
+.front .q{font-size:21px;font-weight:800;line-height:1.3}
+.front .hint{position:absolute;bottom:14px;left:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.back{background:var(--ink);color:var(--navy);transform:rotateY(180deg)}
+.back .pt{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A6A22;margin-bottom:8px;line-height:1.35}
+.back .r{font-size:13.5px;line-height:1.45;font-weight:600}
+
+/* follow-up */
+.fu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.fu .day{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:12px}
+.fu .bub{background:var(--wa-me);border-radius:16px 16px 4px 16px;padding:16px 18px;font-size:16px;line-height:1.5;min-height:170px}
+.fu .why{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.45}
+
+/* checklist */
+.ckhead{display:flex;justify-content:space-between;align-items:flex-end}
+.counter{text-align:right}
+.counter .v{font-size:46px;font-weight:900;color:var(--gold);line-height:1}
+.counter .t{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.bar{height:6px;background:var(--navy2);border-radius:4px;margin:14px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.cklist{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px}
+.ck{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:12px;background:var(--navy2);border:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.35;user-select:none;transition:background .2s,border-color .2s}
+.ck .bx{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--navy)}
+.ck.on{background:rgba(212,168,75,.14);border-color:var(--gold)}
+.ck.on .bx{background:var(--gold)}
+.ck.on .bx::after{content:"✓"}
+.ck.on span.t{color:var(--muted);text-decoration:line-through}
+.reset{margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);font:600 12px Montserrat;padding:7px 14px;border-radius:8px;cursor:pointer}
+
+/* encerramento */
+.end{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.end h1{font-size:76px;max-width:900px}
+.end .rules{display:flex;gap:16px;margin-top:40px}
+.end .rule{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:16px;font-weight:700;max-width:330px;line-height:1.4}
+.end .rule b{color:var(--gold);display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+
+/* chrome */
+#progress{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);width:0;transition:width .35s;z-index:5}
+#count{position:absolute;right:72px;bottom:24px;font-size:13px;font-weight:700;color:var(--muted);z-index:5;letter-spacing:.08em}
+.nav{position:absolute;bottom:16px;right:150px;display:flex;gap:8px;z-index:5}
+.nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(18,39,79,.8);color:var(--ink);font-size:16px;cursor:pointer}
+.nav button:hover{border-color:var(--gold);color:var(--gold)}
+.ph-hint{position:absolute;top:18px;right:24px;font-size:11px;color:var(--muted);opacity:.6;z-index:5}
+</style>
+<style>
+/* selo do Método DCE (capa e encerramento) */
+.dce{display:inline-flex;align-items:center;gap:18px;align-self:flex-start;padding:12px 24px 12px 20px;border:1px solid rgba(212,168,75,.45);border-radius:999px;background:linear-gradient(90deg,rgba(212,168,75,.12),rgba(212,168,75,.03))}
+.dce .dce-tag{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--muted);white-space:nowrap}
+.dce .dce-tag b{color:var(--gold);font-size:22px;letter-spacing:.16em;margin-left:8px;font-weight:900;vertical-align:-2px}
+.dce .dce-sep{width:1px;height:28px;background:rgba(212,168,75,.45)}
+.dce .dce-i{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
+.dce .dce-i i{font-style:normal;width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:15px}
+</style>
+<style id="fx-moderno">
+/* ===== EFEITOS MODERNOS (v2) ===== */
+#fx{position:absolute;inset:0;z-index:0;pointer-events:none}
+.aurora{position:absolute;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:520px;height:520px;left:55%;top:5%;background:radial-gradient(circle,rgba(212,168,75,.55),transparent 65%);animation:drift1 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:640px;height:640px;left:-5%;top:45%;background:radial-gradient(circle,rgba(38,84,170,.7),transparent 65%);animation:drift2 22s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:420px;height:420px;left:30%;top:60%;background:radial-gradient(circle,rgba(233,199,122,.3),transparent 65%);animation:drift3 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-180px,140px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(220px,-120px) scale(.9)}}
+@keyframes drift3{to{transform:translate(-160px,-200px) scale(1.2)}}
+.gridbg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%)}
+#spot{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(212,168,75,.10),transparent 60%);transform:translate(-50%,-50%);left:-999px;top:-999px;transition:opacity .4s}
+#slides{position:absolute;inset:0;z-index:2}
+#stage .ph-hint,#stage .nav,#stage #count,#stage #progress{z-index:6}
+
+/* transição entre slides: desfoque + escala */
+.slide{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .7s ease;transform:translateX(60px) scale(.98);filter:blur(8px)}
+.slide.active{transform:none;filter:none}
+.slide.prev{transform:translateX(-60px) scale(.98)}
+.slide::before{background:none}
+
+/* entrada escalonada dos elementos */
+.slide:not(.active) .rv{opacity:0}
+.slide.active .rv{animation:rise .8s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--d,0) * 90ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.slide.active .rv-l{animation-name:riseL}
+@keyframes riseL{from{opacity:0;transform:translateX(-40px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.slide.active .rv-pop{animation-name:popIn;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+.slide.active .rv-phone{animation-name:phoneIn;animation-duration:1s}
+@keyframes phoneIn{from{opacity:0;transform:perspective(900px) rotateY(-28deg) translateX(80px)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+
+/* títulos: dourado com brilho passando */
+h1 .gold,h2 .gold{background:linear-gradient(100deg,#D4A84B 0%,#D4A84B 40%,#FFF1C9 50%,#D4A84B 60%,#D4A84B 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide.active h1 .gold,.slide.active h2 .gold{animation:shine 3.2s ease-in-out 1s infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+
+/* capa: sol girando e pulsando */
+.sun .rays{transform-origin:100px 100px;animation:spin 40s linear infinite}
+.sun circle{transform-origin:100px 100px;animation:pulse 4s ease-in-out infinite}
+.sun{filter:drop-shadow(0 0 40px rgba(212,168,75,.35))}
+.slide.active .sun{animation:float 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 14px))}}
+
+/* número gigante da etapa: contorno que se preenche */
+.etapaA .big{background:linear-gradient(180deg,var(--gold) 0 0) no-repeat left bottom/100% 0%;-webkit-background-clip:text;background-clip:text}
+.slide.active .etapaA .big{animation:fillUp 1.4s cubic-bezier(.2,.7,.2,1) .5s forwards}
+@keyframes fillUp{to{background-size:100% 100%}}
+
+/* jornada: linha que se desenha e passos que acendem */
+.journey::before{transform-origin:left;transform:scaleX(0)}
+.slide.active .journey::before{animation:draw 1.6s cubic-bezier(.2,.7,.2,1) .3s forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+.slide.active .step .num{animation:glow 1s ease calc(var(--d,0) * 90ms + 500ms) both}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(212,168,75,.7)}100%{box-shadow:0 0 0 18px rgba(212,168,75,0)}}
+
+/* cartões com vidro, brilho que segue o mouse e inclinação 3D */
+.card,.box,.fstep,.obj,.rule,.fu .bub{position:relative;overflow:hidden;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.card::after,.box::after,.obj::after,.rule::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,-200px) var(--my,-200px),rgba(212,168,75,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::after,.box:hover::after,.obj:hover::after,.rule:hover::after{opacity:1}
+.card:hover,.box:hover,.fstep:hover,.rule:hover{border-color:rgba(212,168,75,.6);box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 1px rgba(212,168,75,.15)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.slide.active .fstep:not(:last-child)::after{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.fstep .fn{box-shadow:0 0 0 0 rgba(212,168,75,.6)}
+.slide.active .fstep .fn{animation:ping 2.4s ease-out calc(var(--d,0) * 300ms + 600ms) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,168,75,.6)}70%,100%{box-shadow:0 0 0 16px rgba(212,168,75,0)}}
+
+/* borda animada em gradiente nos objetivos */
+.obj{border:1px solid transparent;background:linear-gradient(var(--navy2),var(--navy2)) padding-box,conic-gradient(from var(--ang,0deg),var(--line),var(--gold),var(--line) 40%,var(--line)) border-box}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.slide.active .obj{animation:spinBorder 5s linear infinite}
+@keyframes spinBorder{to{--ang:360deg}}
+
+/* WhatsApp: celular flutuando, "digitando…" e bolhas com mola */
+.slide.active .phone{animation:phoneIn 1s cubic-bezier(.16,1,.3,1) both,bob 6s ease-in-out 1.2s infinite}
+@keyframes bob{0%,100%{transform:perspective(900px) translateY(0) rotateY(0)}50%{transform:perspective(900px) translateY(-8px) rotateY(-3deg)}}
+.phone{box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 60px rgba(212,168,75,.12)}
+.slide.active .msg{animation:bubble .6s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes bubble{from{opacity:0;transform:translateY(14px) scale(.85)}to{opacity:1;transform:none}}
+.msg.v{transform-origin:right bottom}.msg.c{transform-origin:left bottom}
+.wa-head .st .dots{display:none}
+.wa-head .st.typing .on{display:none}
+.wa-head .st.typing .dots{display:inline-flex;gap:3px;align-items:center}
+.wa-head .st .dots i{width:4px;height:4px;border-radius:50%;background:var(--green);animation:dot 1s infinite}
+.wa-head .st .dots i:nth-child(2){animation-delay:.15s}.wa-head .st .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* cartões de objeção: brilho, flutuação e virada com mola */
+.flip .in{transition:transform .8s cubic-bezier(.34,1.3,.64,1)}
+.flip:hover .in{transform:translateY(-6px) rotateX(4deg)}
+.flip.on:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.front{overflow:hidden}
+.front::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:rotate(20deg);animation:sweep 4.5s ease-in-out infinite;animation-delay:calc(var(--d,0) * 400ms)}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.front .hint{animation:hintPulse 2s ease-in-out infinite}
+@keyframes hintPulse{50%{opacity:.45}}
+
+/* follow-up: linha do tempo */
+.fu{position:relative}
+.fu::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform-origin:left;transform:scaleX(0)}
+.slide.active .fu::before{animation:draw 1.4s cubic-bezier(.2,.7,.2,1) .4s forwards}
+.fu .day{padding-top:18px}
+
+/* checklist */
+.ck{transition:background .25s,border-color .25s,transform .2s}
+.ck:hover{transform:translateX(4px);border-color:rgba(212,168,75,.6)}
+.ck.on .bx{animation:check .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes check{from{transform:scale(.4)}}
+.counter .v.bump{animation:bump .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{50%{transform:scale(1.25)}}
+.bar i{background:linear-gradient(90deg,#B8862E,#E9C77A,#D4A84B);background-size:200% 100%;animation:barflow 2s linear infinite;box-shadow:0 0 14px rgba(212,168,75,.6)}
+@keyframes barflow{to{background-position:-200% 0}}
+.confetti{position:absolute;top:-12px;width:9px;height:14px;z-index:7;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(760px) rotate(720deg);opacity:.9}}
+
+/* barra de progresso e botões */
+#progress{background:linear-gradient(90deg,#B8862E,#FFE3A0,#D4A84B);box-shadow:0 0 16px rgba(212,168,75,.8);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.nav button{transition:transform .2s,border-color .2s,color .2s,background .2s;backdrop-filter:blur(6px)}
+.nav button:hover{transform:scale(1.12);background:rgba(212,168,75,.15)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(212,168,75,.35);transform:scale(0);animation:rip .6s ease-out forwards;z-index:8}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#fx{display:none}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+  <div id="slides"></div>
+  <div class="ph-hint">← → navegar · F tela cheia</div>
+  <div class="nav"><button id="bPrev" aria-label="Anterior">‹</button><button id="bNext" aria-label="Próximo">›</button></div>
+  <div id="count"></div>
+  <div id="progress"></div>
+</div></div>
+
+<script>
+/* ===== CONTEÚDO ===== */
+const ETAPAS = [
+ {nome:"Abordagem", curto:"Responder rápido e fazer o cliente falar da conta",
+  objetivo:"Responder em até 5 minutos, criar confiança e fazer o cliente falar da conta de luz.",
+  dica:"<b>Preço logo de cara?</b> Não fuja: explique que o sistema é sob medida e pergunte o valor da conta.",
+  chat:[["c","Oi! Vi o anúncio da energia solar. Quanto custa?"],["v","Oi, Carla! Tudo bem? Aqui é o {{vendedor}}, da {{loja}} 😊"],["v","O valor depende do seu consumo, porque o sistema é feito sob medida."],["v","Quanto vem, em média, a sua conta de luz por mês?"],["c","Uns 400, às vezes mais no verão"],["v","Entendi! Dá pra fazer uma boa simulação com isso. É pra casa ou comércio?"]],
+  perguntas:["O que fez você pensar em energia solar agora?","Quanto vem, em média, a sua conta de luz?","É para casa, comércio ou propriedade rural?","Você já conversou com outra empresa?"],
+  erros:["Demorar mais de 5 minutos para responder o lead","Mandar tabela de preço ou áudio longo","Falar de kWp e inversor antes de entender a necessidade","Terminar a mensagem sem pergunta"],
+  presencial:"Seja bem-vindo, eu sou o {{vendedor}}. Antes de falar de placa, quero entender a sua conta. Trouxe a conta de luz ou tem a foto no celular?",
+  avancar:"O cliente respondeu e disse o valor médio da conta ou o tipo de imóvel."},
+ {nome:"Diagnóstico da conta", curto:"Pedir a conta de luz e entender o imóvel",
+  objetivo:"Receber a foto da conta de luz e entender o imóvel, para montar uma proposta real.",
+  dica:"<b>Uma pergunta por vez.</b> Conta de luz, imóvel próprio, telhado, consumo futuro, quem decide.",
+  chat:[["v","Pra calcular certinho, me manda uma foto da sua última conta de luz? 📄"],["c","img"],["v","Recebi, obrigado! O imóvel é seu ou alugado?"],["c","É meu, casa térrea"],["v","Ótimo! E o telhado é de cerâmica, laje ou metálico?"],["c","Cerâmica"],["v","Perfeito. Tem mais alguém que decide isso junto com você?"]],
+  perguntas:["Qual o consumo médio (kWh) e o valor médio da conta?","O imóvel é próprio e está no seu nome?","Qual o tipo de telhado? Tem sombra de árvore ou prédio?","Vai aumentar o consumo (ar-condicionado, piscina, carro elétrico)?","Como prefere pagar e quem decide junto com você?"],
+  erros:["Fazer proposta “no chute”, sem a conta","Não perguntar se o imóvel é próprio","Esquecer quem mais decide (cônjuge, sócio)","Fazer um questionário frio, tudo de uma vez"],
+  presencial:"Vamos olhar juntos a sua conta. Seu consumo médio é de [valor] kWh por mês. O que mais pesa na sua casa hoje: ar-condicionado, chuveiro, freezer?",
+  avancar:"Você tem a conta, o tipo de imóvel e telhado, a forma de pagamento e sabe quem decide."},
+ {nome:"Proposta de economia", curto:"Mostrar economia e retorno como estimativa",
+  objetivo:"Mostrar a proposta pelo benefício: quanto a conta pode cair e em quanto tempo o sistema se paga, sempre como estimativa.",
+  dica:"<b>Ordem:</b> quanto paga hoje → economia estimada → retorno → garantias → só então o investimento.",
+  chat:[["v","Carla, fiz a simulação com base na sua conta 👇"],["v","Hoje você paga em média R$ [valor] por mês. Com o sistema, a estimativa é cair para perto da taxa mínima da {{distribuidora}}."],["v","Retorno estimado: [valor] anos. Painéis com garantia de {{garantia_paineis}}."],["v","São estimativas, confirmadas na visita técnica. Te explico em 2 minutos por áudio?"],["c","Pode sim!"]],
+  perguntas:["Faz sentido para você essa economia?","O que faria com o dinheiro que deixa de pagar de luz?","Uma parcela perto do valor da conta ajudaria?","Ficou alguma dúvida sobre como funciona?"],
+  erros:["Mandar o PDF sem explicar e sumir","Prometer “conta zero” ou economia garantida","Prometer taxa de financiamento antes do banco","Falar mais de equipamento do que de economia"],
+  presencial:"Esta linha é o que o senhor paga hoje em um ano. Esta é a estimativa com o sistema. A diferença fica com o senhor. A visita técnica confirma no seu telhado.",
+  avancar:"O cliente entendeu a economia estimada, mostrou interesse e não tem dúvida sobre o funcionamento."},
+ {nome:"Visita técnica", curto:"Agendar a visita com quem decide presente",
+  objetivo:"Agendar a visita técnica com dia e hora marcados e com quem decide presente.",
+  dica:"<b>Duas opções de horário</b>, nunca “quando você pode?”. E confirme sempre na véspera.",
+  chat:[["v","O próximo passo é uma visita técnica gratuita, de uns 40 minutos."],["v","O técnico olha o telhado, a sombra e o padrão de energia."],["v","Fica melhor quinta de manhã ou sábado à tarde?"],["c","Sábado à tarde, meu marido vai estar em casa"],["v","Combinado! Sábado às 15h. Te lembro na sexta, pode ser?"],["c","👍"]],
+  perguntas:["Qual o melhor dia e horário para vocês dois?","Tem acesso fácil ao telhado?","Tem reforma prevista no telhado ou na parte elétrica?","Posso te lembrar na véspera?"],
+  erros:["Perguntar “quando você pode?” sem dar opções","Não confirmar a visita na véspera","Fazer a visita sem quem decide","Sair sem marcar a apresentação da proposta final"],
+  presencial:"Sou o técnico da {{loja}}. Vou olhar o telhado, medir a área e verificar o padrão de energia. No final mostro o que encontrei e se a proposta muda.",
+  avancar:"Visita feita e proposta final ajustada e apresentada para quem decide."},
+ {nome:"Objeções", curto:"Entender o medo e responder com fatos",
+  objetivo:"Entender o medo por trás da objeção e responder com fatos do caso do cliente, sem brigar e sem baixar o preço.",
+  dica:"<b>Fórmula:</b> Concordar → Perguntar → Responder → Devolver. Desconto não é resposta.",
+  chat:[["c","Achei caro… e o retorno é demorado, né?"],["v","Entendo, Carla. É uma decisão importante."],["v","O que mais te preocupa: o valor total ou a parcela?"],["c","A parcela. Não quero mais uma dívida"],["v","Faz sentido. A ideia é trocar a conta de luz pela parcela, e não somar as duas."],["v","Quer que eu simule uma parcela perto do que você já paga de luz?"]],
+  perguntas:["Quando você diz isso, o que mais te preocupa?","Caro comparado com o quê?","A dúvida é no valor, no financiamento ou na instalação?","Se isso estiver resolvido, a gente segue?"],
+  erros:["Discutir ou dizer “você está errado”","Dar desconto na primeira objeção","Responder sem perguntar o que está por trás","Inventar número de economia ou taxa"],
+  presencial:"Use a fórmula com a conta do cliente na mão. Mostre o número, não discuta. Termine sempre com uma pergunta.",
+  avancar:"A objeção principal foi respondida e o cliente voltou a falar de quando instalar ou como pagar."},
+ {nome:"Fechamento", curto:"Pedir a decisão com próximo passo claro",
+  objetivo:"Conduzir à decisão com um próximo passo claro: assinatura, entrada ou documentos do financiamento.",
+  dica:"<b>Peça o fechamento.</b> Ofereça duas formas de pagar e explique o que acontece depois.",
+  chat:[["v","Carla, a proposta final ficou assim: sistema de [valor] kWp, instalação em até {{prazo_instalacao}}."],["v","Para garantir {{oferta}}, fechamos até [data]."],["v","Prefere seguir à vista com {{condicao}} ou que eu já envie a simulação para o banco?"],["c","Vamos de financiamento"],["v","Ótimo! Me manda RG ou CNH, CPF, comprovante de renda e a conta de luz?"]],
+  perguntas:["Ficou alguma dúvida antes de seguirmos?","O contrato fica no nome de quem?","Prefere à vista, cartão ou financiamento?","Qual a melhor data para a instalação?"],
+  erros:["Não pedir o fechamento e esperar o cliente","Criar urgência falsa (“é só hoje”)","Prometer taxa ou crédito antes do banco","Cliente sem saber o que vem depois"],
+  presencial:"Faz sentido vocês começarem a economizar ainda este mês. Posso preparar o contrato no nome do senhor ou da senhora?",
+  avancar:"Contrato assinado ou documentos enviados. Explique: projeto, homologação, instalação e troca do medidor."},
+ {nome:"Pós-venda e indicação", curto:"Acompanhar a 1ª conta e pedir indicação",
+  objetivo:"Acompanhar o cliente até a primeira conta com o sistema e pedir indicação e depoimento.",
+  dica:"<b>A primeira conta é o momento certo</b> para pedir indicação e depoimento: o cliente acabou de ver a economia.",
+  chat:[["v","Sistema instalado! 🎉 Agora a {{distribuidora}} faz a vistoria e troca o medidor. Te aviso de cada passo."],["d","30 dias depois"],["c","Chegou a conta! Veio bem menor 😍"],["v","Que alegria! Me manda a foto que eu confiro com você?"],["v","Conhece alguém que também reclama da conta de luz? Faço uma simulação gratuita pra essa pessoa."],["c","Minha irmã! Vou te passar o contato"]],
+  perguntas:["Como foi a experiência com a instalação?","A conta veio como esperado?","Quem você conhece que também gasta muito de luz?","Posso usar o seu depoimento nas redes?"],
+  erros:["Sumir depois da assinatura","Não explicar a primeira conta","Nunca pedir indicação","Pedir depoimento antes de o cliente ver a economia"],
+  presencial:"Tudo instalado. Vou te mostrar no app como acompanhar a geração. Daqui a uns 30 dias eu te chamo para olharmos juntos a primeira conta.",
+  avancar:"O cliente viu a economia, deu depoimento ou indicou alguém. A indicação volta para a Etapa 1."}
+];
+
+const OBJECOES = [
+ ["“O retorno é muito demorado”","Medo de pagar muito antes de ver resultado","Retorno estimado de [valor] anos e painéis com garantia de {{garantia_paineis}}: são muitos anos de economia depois. Quer simular com parcela perto da conta?"],
+ ["“E o financiamento?”","Medo de mais uma dívida","A ideia é trocar a conta de luz pela parcela, e não somar as duas. A taxa só é confirmada pelo banco. Faço a simulação sem compromisso?"],
+ ["“E se eu mudar de casa?”","Medo de perder o investimento","O sistema pode ser desmontado e levado para o novo imóvel, com custo de [valor]. Você pensa em mudar nos próximos anos?"],
+ ["“Dá muita manutenção?”","Medo de gasto escondido e dor de cabeça","Limpeza [frequência] e acompanhamento pelo app. Inversor com garantia de {{garantia_inversor}}. Isso te deixa mais tranquilo?"],
+ ["“Está caro”","Ainda compara preço, não economia","Caro comparado com o quê? Vamos ver juntos quanto você gasta de luz em 5 anos, com e sem o sistema?"],
+ ["“Vou pensar”","Uma dúvida que ele ainda não falou","Claro, é importante pensar. Só pra eu te ajudar: a dúvida é no valor, no financiamento ou na instalação?"],
+ ["“Vou pegar outros orçamentos”","Medo de pagar mais caro ou de empresa ruim","Ótimo, é o certo! Compare marca, garantias, quem faz a homologação e quem atende depois. Te mando essa lista?"],
+ ["“Em dia nublado não gera”","Não sabe como o sistema funciona","Gera menos, mas gera. A simulação já usa a média do ano em {{cidade}}, com sol e chuva. Quer ver os dados?"]
+];
+
+const CHECK = ["Respondi o lead em até 5 minutos, com pergunta no final","Recebi a foto da conta de luz","Sei o consumo, se o imóvel é próprio e o tipo de telhado","Sei quem decide e como o cliente prefere pagar","Apresentei economia e retorno como estimativa","Agendei a visita técnica com quem decide presente","Confirmei a visita na véspera","Respondi objeções com a fórmula de 4 passos","Pedi o fechamento com duas opções de pagamento","Expliquei projeto, homologação, instalação e medidor","Conferi a primeira conta com o cliente","Pedi indicação e depoimento","Quem sumiu entrou no follow-up de 1, 3 e 7 dias"];
+
+/* ===== MONTAGEM ===== */
+const esc = s => s;
+const brand = '<div class="brand"><b>LTV</b> Company · Treinamento comercial</div>';
+function slideCapa(){return `<section class="slide cover">
+ <svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
+  <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E9C77A"/><stop offset="1" stop-color="#D4A84B"/></radialGradient></defs>
+  <g stroke="#D4A84B" stroke-width="5" stroke-linecap="round" opacity=".55">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,x1=100+Math.cos(a)*62,y1=100+Math.sin(a)*62,x2=100+Math.cos(a)*88,y2=100+Math.sin(a)*88;return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}).join('')}</g>
+  <circle cx="100" cy="100" r="48" fill="url(#g)"/>
+  <g transform="translate(58,118) skewX(-12)"><rect width="92" height="52" rx="4" fill="#12274F" stroke="#E9C77A" stroke-width="2.5"/><path d="M31 0v52M61 0v52M0 26h92" stroke="#E9C77A" stroke-width="2"/></g>
+ </svg>
+ <div class="kicker">Treinamento comercial · LTV Company</div>
+ <h1>7 etapas de vendas <span class="gold">online</span></h1>
+ <div class="sub">Energia solar · <span>{{loja}}</span> · {{cidade}}</div>
+ <div class="by"><span class="dot"></span>Do anúncio ao WhatsApp, da visita técnica à indicação</div>
+ <div class="dce" style="margin-top:28px"><span class="dce-tag">Método<b>DCE</b></span><span class="dce-sep"></span><span class="dce-i"><i>D</i>Demanda</span><span class="dce-i"><i>C</i>Conversão</span><span class="dce-i"><i>E</i>Expansão</span></div>
+</section>`}
+function slidePorque(){return `<section class="slide">
+ <div class="kicker">Por que isso importa</div>
+ <h2>O anúncio traz a conversa.<br>O time transforma em <span class="gold">contrato</span>.</h2>
+ <div class="grid3">
+  <div class="card"><div class="ico">⚡</div><h3>O lead esfria rápido</h3><p>Quem clica no anúncio está comparando empresas. Quem responde primeiro, com atenção, sai na frente.</p></div>
+  <div class="card"><div class="ico">📄</div><h3>A conta de luz é a prova</h3><p>Sem a conta, a proposta é chute. Com ela, a conversa vira números do próprio cliente.</p></div>
+  <div class="card"><div class="ico">🤝</div><h3>Venda técnica pede confiança</h3><p>Estimativa honesta vende mais que promessa. Nunca garantimos economia ou taxa sem confirmação.</p></div>
+ </div>
+ <div class="banner">Venda consultiva: o foco é a conta do cliente e quanto ela pode cair, nunca o desconto.</div>
+ ${brand}</section>`}
+function slideJornada(){return `<section class="slide">
+ <div class="kicker">A jornada</div>
+ <h2>As <span class="gold">7 etapas</span> da venda</h2>
+ <div class="journey">${ETAPAS.map((e,i)=>`<div class="step" data-go="etapa${i+1}"><div class="num">${i+1}</div><h3>${e.nome}</h3><p>${e.curto}</p></div>`).join('')}</div>
+ <div class="journey-note">Anúncio → <b>WhatsApp</b> → conta de luz → proposta → <b>visita técnica</b> → contrato → indicação · clique numa etapa para ir direto</div>
+ ${brand}</section>`}
+function bubble(m,i){
+ const d = `style="animation-delay:${(0.35+i*0.55).toFixed(2)}s"`;
+ if(m[1]==="img") return `<div class="msg c img" ${d}><div class="ph">📷 conta-de-luz.jpg</div></div>`;
+ return `<div class="msg ${m[0]}" ${d}>${m[1]}</div>`;
+}
+function slideA(e,i){return `<section class="slide" id="etapa${i+1}">
+ <div class="etapaA">
+  <div>
+   <div class="big">0${i+1}</div>
+   <div class="kicker">Etapa ${i+1} de 7</div>
+   <h2>${e.nome}</h2>
+   <div class="obj"><div class="lbl">Objetivo</div><p>${e.objetivo}</p></div>
+   <p class="tip">${e.dica}</p>
+  </div>
+  <div class="phone"><div class="screen">
+   <div class="wa-head"><div class="av">{{inicial}}</div><div><div class="nm">{{loja}}</div><div class="st">online</div></div></div>
+   <div class="wa-body">${e.chat.map(bubble).join('')}</div>
+  </div></div>
+ </div>
+ ${brand}</section>`}
+function slideB(e,i){return `<section class="slide">
+ <div class="headB"><span class="n">0${i+1}</span><h2>${e.nome}: <span class="gold">como fazer</span></h2></div>
+ <div class="gridB">
+  <div class="box"><div class="lbl">❓ Perguntas-chave</div><ol>${e.perguntas.map(p=>`<li>${p}</li>`).join('')}</ol></div>
+  <div class="box err"><div class="lbl">✕ Erros que fazem perder a venda</div><ul>${e.erros.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+  <div class="box"><div class="lbl">🏠 Script presencial</div><p class="quote">${e.presencial}</p></div>
+  <div class="box go"><div class="lbl">✓ Quando avançar</div><p>${e.avancar}</p></div>
+ </div>
+ ${brand}</section>`}
+function slideFormula(){return `<section class="slide">
+ <div class="kicker">Etapa 5 · Objeções</div>
+ <h2>A fórmula de <span class="gold">4 passos</span></h2>
+ <div class="formula">
+  <div class="fstep"><div class="fn">1</div><h3>Concordar</h3><p>Mostre que entendeu. Sem discutir.</p><div class="ex">“Entendo, é uma decisão importante.”</div></div>
+  <div class="fstep"><div class="fn">2</div><h3>Perguntar</h3><p>Descubra o medo que está por trás.</p><div class="ex">“O que mais te preocupa nisso?”</div></div>
+  <div class="fstep"><div class="fn">3</div><h3>Responder</h3><p>Com os números da conta dele, garantia ou depoimento real.</p><div class="ex">“Na sua simulação, o retorno estimado é de [valor] anos.”</div></div>
+  <div class="fstep"><div class="fn">4</div><h3>Devolver</h3><p>Termine com uma pergunta que leva ao próximo passo.</p><div class="ex">“Quer que eu simule a parcela?”</div></div>
+ </div>
+ ${brand}</section>`}
+function slideCartoes(){return `<section class="slide">
+ <div class="kicker">Etapa 5 · Objeções</div>
+ <h2>Clique no cartão para ver a <span class="gold">resposta</span></h2>
+ <div class="flipgrid">${OBJECOES.map(o=>`<div class="flip"><div class="in">
+  <div class="face front"><div class="q">${o[0]}</div><div class="hint">Virar ↻</div></div>
+  <div class="face back"><div class="pt">Por trás: ${o[1]}</div><div class="r">${o[2]}</div></div>
+ </div></div>`).join('')}</div>
+ ${brand}</section>`}
+function slideFollow(){return `<section class="slide">
+ <div class="kicker">Quem parou de responder</div>
+ <h2>Follow-up de <span class="gold">1, 3 e 7 dias</span></h2>
+ <div class="fu">
+  <div><div class="day">Dia 1 · Lembrar</div><div class="bub">Oi, [nome]! Conseguiu ver a simulação que te mandei? Se preferir, te explico em 2 minutos por áudio. Fica bom?</div><div class="why">Facilita: oferece um jeito mais fácil de entender.</div></div>
+  <div><div class="day">Dia 3 · Prova</div><div class="bub">[Nome], lembrei de você: um cliente aqui de {{cidade}}, com conta parecida com a sua, [depoimento real]. Marco a visita técnica gratuita?</div><div class="why">Traz algo novo: um caso real, nunca inventado.</div></div>
+  <div><div class="day">Dia 7 · Encerrar</div><div class="bub">Oi, [nome]! Não quero te incomodar. Energia solar ainda está nos seus planos ou prefere que eu te chame mais pra frente?</div><div class="why">Dá saída ao cliente. Se for “mais pra frente”, chame em 30 dias com a conta nova.</div></div>
+ </div>
+ ${brand}</section>`}
+function slideCheck(){return `<section class="slide">
+ <div class="ckhead"><div><div class="kicker">Checklist do atendimento</div><h2>Faltou um item? <span class="gold">Volte uma etapa.</span></h2></div>
+ <div class="counter"><div class="v" id="ckv">0/${CHECK.length}</div><div class="t">concluídos</div></div></div>
+ <div class="bar"><i id="ckbar"></i></div>
+ <div class="cklist">${CHECK.map((c,i)=>`<div class="ck" data-i="${i}"><span class="bx"></span><span class="t">${c}</span></div>`).join('')}</div>
+ <button class="reset" id="ckreset">Limpar checklist</button>
+ ${brand}</section>`}
+function slideFim(){return `<section class="slide end">
+ <div class="kicker">Encerramento</div>
+ <h1>Agora é aplicar no <span class="gold">próximo lead</span>.</h1>
+ <div class="rules">
+  <div class="rule"><b>Sempre</b>Responder rápido e terminar com pergunta</div>
+  <div class="rule"><b>Sempre</b>Pedir a conta de luz antes da proposta</div>
+  <div class="rule"><b>Nunca</b>Prometer economia ou taxa sem confirmação</div>
+ </div>
+ <div class="by" style="margin-top:40px;display:flex;align-items:center;gap:14px;font-size:15px;color:var(--muted);font-weight:600"><span style="width:44px;height:3px;background:var(--gold);display:inline-block"></span>{{loja}} · treinamento LTV Company</div>
+ <div class="dce" style="margin-top:22px"><span class="dce-tag">Método<b>DCE</b></span><span class="dce-sep"></span><span class="dce-i"><i>D</i>Demanda</span><span class="dce-i"><i>C</i>Conversão</span><span class="dce-i"><i>E</i>Expansão</span></div>
+</section>`}
+
+function build(){
+ let html = slideCapa()+slidePorque()+slideJornada();
+ ETAPAS.forEach((e,i)=>{ html += slideA(e,i)+slideB(e,i); if(i===4) html += slideFormula()+slideCartoes(); });
+ html += slideFollow()+slideCheck()+slideFim();
+ const cfg = Object.assign({}, window.CONFIG||{});
+ cfg.inicial = (cfg.inicial || (cfg.loja||'L').replace(/[^A-Za-zÀ-ú]/g,'').charAt(0) || 'L').toUpperCase();
+ html = html.replace(/\{\{(\w+)\}\}/g,(m,k)=> k in cfg ? cfg[k] : m);
+ document.getElementById('slides').innerHTML = html;
+}
+
+/* ===== NAVEGAÇÃO ===== */
+let cur=0, slides=[];
+function go(n){
+ n=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n)});
+ cur=n;
+ document.getElementById('progress').style.width=((n+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(n+1)+' / '+slides.length;
+ try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+}
+function fit(){
+ const s=Math.min(window.innerWidth/1280, window.innerHeight/720);
+ document.getElementById('stage').style.transform='scale('+s+')';
+}
+function fullscreen(){
+ const d=document;
+ if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement)}
+ else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+}
+function initChecklist(){
+ const KEY='ltv-7etapas-solar-check';
+ let st=[]; try{st=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+ const items=[...document.querySelectorAll('.ck')];
+ const upd=()=>{const on=items.filter(x=>x.classList.contains('on')).length;document.getElementById('ckv').textContent=on+'/'+items.length;document.getElementById('ckbar').style.width=(on/items.length*100)+'%';try{localStorage.setItem(KEY,JSON.stringify(items.map(x=>x.classList.contains('on'))))}catch(e){}};
+ items.forEach((x,i)=>{if(st[i])x.classList.add('on');x.addEventListener('click',()=>{x.classList.toggle('on');upd()})});
+ document.getElementById('ckreset').addEventListener('click',()=>{items.forEach(x=>x.classList.remove('on'));upd()});
+ upd();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ build();
+ slides=[...document.querySelectorAll('.slide')];
+ document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+ document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{const t=document.getElementById(el.dataset.go);go(slides.indexOf(t))}));
+ initChecklist();
+ document.getElementById('bPrev').onclick=()=>go(cur-1);
+ document.getElementById('bNext').onclick=()=>go(cur+1);
+ document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F')fullscreen();
+ });
+ let x0=null,y0=null;
+ document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));x0=null},{passive:true});
+ window.addEventListener('resize',fit); fit();
+ const h=parseInt((location.hash||'').slice(1),10); go(isNaN(h)?0:h-1);
+});
+</script>
+
+<script id="fx-moderno-js">
+/* ===== EFEITOS MODERNOS (v2): animações, partículas, brilho do mouse ===== */
+(function(){
+ const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const baseGo = go;
+ go = function(n){ baseGo(n); afterGo(); };
+ function afterGo(){
+  const s = slides[cur]; if(!s) return;
+  const st = s.querySelector('.wa-head .st');
+  if(st){
+   const msgs = s.querySelectorAll('.msg');
+   const last = msgs.length ? parseFloat(msgs[msgs.length-1].style.animationDelay)||0 : 0;
+   st.classList.add('typing'); clearTimeout(st._t);
+   st._t = setTimeout(()=>st.classList.remove('typing'), (last+0.5)*1000);
+  }
+ }
+ function tag(){
+  const groups = [
+   ['.kicker','rv'],['h1','rv'],['h2','rv'],['.sub','rv'],['.by','rv'],['.big','rv rv-l'],
+   ['.obj','rv'],['.tip','rv'],['.card','rv'],['.banner','rv rv-l'],['.step','rv rv-pop'],['.journey-note','rv'],
+   ['.box','rv'],['.fstep','rv'],['.flip','rv rv-pop'],['.fu > div','rv'],['.counter','rv rv-pop'],['.bar','rv'],
+   ['.ck','rv rv-l'],['.reset','rv'],['.rule','rv'],['.headB .n','rv rv-pop']
+  ];
+  slides.forEach(s=>{
+   let i=0; const seen=new Set();
+   s.querySelectorAll(groups.map(g=>g[0]).join(',')).forEach(el=>{
+    if(seen.has(el)||el.closest('.phone')) return; seen.add(el);
+    const g = groups.find(g=>el.matches(g[0]));
+    g[1].split(' ').forEach(c=>el.classList.add(c));
+    el.style.setProperty('--d', Math.min(i++, 16));
+   });
+   s.querySelectorAll('.fstep .fn, .front').forEach((el,k)=>el.style.setProperty('--d',k));
+  });
+  document.querySelectorAll('.wa-head .st').forEach(st=>st.innerHTML='<span class="on">online</span><span class="dots">digitando <i></i><i></i><i></i></span>');
+  document.querySelectorAll('.sun line').forEach(l=>{const g=l.parentNode; if(!g.classList.contains('rays')) g.classList.add('rays');});
+ }
+ function scene(){
+  const stage=document.getElementById('stage'), slidesEl=document.getElementById('slides');
+  const au=document.createElement('div'); au.className='aurora'; au.innerHTML='<i></i><i></i><i></i>';
+  const gb=document.createElement('div'); gb.className='gridbg';
+  const sp=document.createElement('div'); sp.id='spot';
+  [au,gb,sp].forEach(e=>stage.insertBefore(e,slidesEl));
+ }
+ function toStage(e){
+  const r=document.getElementById('stage').getBoundingClientRect(), k=r.width/1280;
+  return {x:(e.clientX-r.left)/k, y:(e.clientY-r.top)/k, k};
+ }
+ function pointer(){
+  const sp=document.getElementById('spot');
+  document.addEventListener('mousemove',e=>{
+   const p=toStage(e); sp.style.left=p.x+'px'; sp.style.top=p.y+'px';
+   const el=e.target.closest && e.target.closest('.card,.box,.obj,.rule,.fstep');
+   if(el){
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)/p.k+'px'); el.style.setProperty('--my',(e.clientY-r.top)/p.k+'px');
+    if(!reduce && el.matches('.card,.fstep,.rule')){
+     const rx=((e.clientY-r.top)/r.height-.5)*-8, ry=((e.clientX-r.left)/r.width-.5)*10;
+     el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    }
+   }
+  });
+  document.querySelectorAll('.card,.fstep,.rule').forEach(el=>el.addEventListener('mouseleave',()=>{el.style.transform=''}));
+  document.querySelectorAll('.nav button,.reset').forEach(b=>b.addEventListener('click',e=>{
+   const stage=document.getElementById('stage'), p=toStage(e), rp=document.createElement('span');
+   rp.className='ripple'; rp.style.cssText=`width:40px;height:40px;left:${p.x-20}px;top:${p.y-20}px`;
+   stage.appendChild(rp); setTimeout(()=>rp.remove(),650);
+  }));
+ }
+ function checklistFx(){
+  const v=document.getElementById('ckv'); if(!v) return;
+  document.querySelectorAll('.ck').forEach(ck=>ck.addEventListener('click',()=>{
+   v.classList.remove('bump'); void v.offsetWidth; v.classList.add('bump');
+   const all=document.querySelectorAll('.ck'), on=document.querySelectorAll('.ck.on');
+   if(ck.classList.contains('on') && on.length===all.length) confetti();
+  }));
+ }
+ function confetti(){
+  if(reduce) return;
+  const stage=document.getElementById('stage'), cols=['#D4A84B','#E9C77A','#F5F1E6','#6FCF97','#2A4677'];
+  for(let i=0;i<90;i++){
+   const c=document.createElement('i'); c.className='confetti';
+   c.style.cssText=`left:${Math.random()*1280}px;background:${cols[i%cols.length]};animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*.4}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+   stage.appendChild(c); setTimeout(()=>c.remove(),4200);
+  }
+ }
+ document.addEventListener('DOMContentLoaded',()=>{ scene(); tag(); pointer(); checklistFx(); go(cur); });
+})();
+</script>
+
+<!-- =====================================================================
+     CONFIG – dados da loja. Edite aqui: os valores entram em todos os slides.
+     O que ficar entre [colchetes] aparece como campo a preencher.
+     ===================================================================== -->
+<script>
+window.CONFIG = {
+  loja: "[Nome da empresa]",
+  cidade: "[cidade]",
+  vendedor: "[vendedor]",
+  distribuidora: "[distribuidora]",
+  oferta: "[oferta do mês]",
+  preco: "[valor]",
+  condicao: "[condição de pagamento]",
+  garantia_paineis: "[garantia dos painéis]",
+  garantia_inversor: "[garantia do inversor]",
+  prazo_instalacao: "[prazo de instalação]",
+  inicial: ""   // letra do avatar no WhatsApp (vazio = 1ª letra da loja)
+};
+</script>
+</body>
+</html>
